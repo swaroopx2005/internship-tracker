@@ -109,3 +109,16 @@ Swaroop S
 ## Project
 
 Frigga Cloud Labs – Software Developer Intern Assessment
+## CodeZero AI Code Review
+
+Completed the following AI-assisted code reviews using CodeZero:
+
+1. Project Architecture Analysis
+2. Backend CRUD Operations Analysis
+3. Frontend Component and State Management Analysis
+4. Security and Code Quality Audit
+5. Quality Assurance and Testing Review
+
+The reviews identified the application's architecture, API workflows,
+code quality issues, security considerations, and recommended testing
+strategies.
