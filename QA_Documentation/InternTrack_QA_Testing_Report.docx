@@ -1,0 +1,155 @@
+# InternTrack – QA Testing Report
+
+**Project:** Internship Application Tracker  
+**Technology Stack:** React, Vite, Node.js, Express.js, MongoDB, Mongoose  
+**Testing Role:** Quality Assurance Engineer  
+**Testing Type:** Read-only QA review and test planning
+
+## 1. Introduction
+
+The purpose of this QA review is to evaluate the Internship Tracker application and identify important test scenarios for its frontend, backend APIs, database validation, and error handling.
+
+The review identifies positive, negative, and edge-case scenarios and recommends improvements to ensure application reliability.
+
+## 2. Existing Test Coverage
+
+The repository review found:
+
+- No automated test or specification files.
+- No Jest, Vitest, Mocha, Cypress, or Playwright test configuration.
+- Backend package.json has no test script.
+- Frontend package.json has build, lint, and development scripts but no test script.
+- No CI testing workflow was identified.
+
+**Conclusion:** Automated testing has not yet been implemented.
+
+## 3. Backend API Testing
+
+| Test ID | Test Scenario | Expected Result |
+|---|---|---|
+| API-01 | Create application with valid data | HTTP 201, application created |
+| API-02 | Create without company | HTTP 400 |
+| API-03 | Create without position | HTTP 400 |
+| API-04 | Create without date | HTTP 400 |
+| API-05 | Submit invalid status | HTTP 400 |
+| API-06 | Retrieve all applications | HTTP 200 with application list |
+| API-07 | Retrieve applications from empty database | HTTP 200 with empty array |
+| API-08 | Update an existing application | HTTP 200 with updated document |
+| API-09 | Update using invalid MongoDB ID | HTTP 400 |
+| API-10 | Update nonexistent application | HTTP 404 |
+| API-11 | Delete existing application | HTTP 200 |
+| API-12 | Delete nonexistent application | HTTP 404 |
+| API-13 | Delete using invalid ID | HTTP 400 |
+
+## 4. MongoDB Validation Testing
+
+The Application model should be tested for:
+
+1. Required company field.
+2. Required position field.
+3. Required date field.
+4. Minimum two-character company name.
+5. Minimum two-character position.
+6. Automatic trimming of company and position.
+7. Default status of Pending.
+8. Rejection of invalid status values.
+9. Automatic creation of createdAt and updatedAt timestamps.
+
+**Identified improvement:** Date validation currently checks that the date is present, but does not verify its actual format.
+
+## 5. Frontend Form Testing
+
+### Add Application
+
+- Verify that the Add Application button opens the modal.
+- Verify that all fields are initially empty.
+- Verify that status defaults to Pending.
+- Submit valid data and confirm that the new application appears.
+- Attempt submission with missing fields.
+- Verify that company and position require at least two characters.
+- Verify that failed API requests display an error message.
+- Close the modal without saving and verify that no record is created.
+
+### Edit Application
+
+- Open an existing application for editing.
+- Verify that existing values populate the form.
+- Change the company, position, date, or status.
+- Submit and verify that the correct application is updated.
+- Cancel editing and verify that the original record remains unchanged.
+- Verify that failed updates do not incorrectly change the displayed record.
+
+## 6. Search and Filtering Testing
+
+| Test ID | Scenario | Expected Result |
+|---|---|---|
+| SR-01 | Search by company | Matching companies displayed |
+| SR-02 | Search by position | Matching positions displayed |
+| SR-03 | Search using lowercase text | Case-insensitive matching |
+| SR-04 | Search using partial text | Matching records displayed |
+| SR-05 | Search with no matches | Empty-state message displayed |
+| SR-06 | Clear search | Original filtered results restored |
+| FL-01 | Select All | All applications displayed |
+| FL-02 | Select Pending | Only pending applications displayed |
+| FL-03 | Select Selected | Only selected applications displayed |
+| FL-04 | Select Rejected | Only rejected applications displayed |
+| FL-05 | Combine search and status filter | Both conditions applied |
+
+## 7. Dashboard Statistics Testing
+
+Verify the following:
+
+- Total count equals the number of applications.
+- Pending count includes only pending applications.
+- Selected count includes only selected applications.
+- Rejected count includes only rejected applications.
+- Empty database displays zero for every statistic.
+- Adding an application updates the relevant count.
+- Editing an application's status updates the counts.
+- Deleting an application decreases the relevant count.
+- Search and status filters do not change overall dashboard statistics.
+
+## 8. Error Handling Testing
+
+Important scenarios include:
+
+1. Backend server unavailable during initial data loading.
+2. MongoDB connection failure.
+3. Invalid application ID.
+4. Application not found.
+5. Invalid form data.
+6. Failed create or update request.
+7. Failed delete request.
+8. Network timeout or connection failure.
+9. Malformed JSON request.
+
+Expected behavior: The application should display meaningful errors, preserve existing data, and avoid incorrect UI updates.
+
+## 9. Recommended Testing Tools
+
+| Tool | Purpose |
+|---|---|
+| Node.js Test Runner | Backend unit testing |
+| Supertest | Express API testing |
+| Vitest | Frontend and backend test runner |
+| React Testing Library | React component testing |
+| Playwright | End-to-end browser testing |
+
+## 10. Recommendations
+
+- Introduce automated backend CRUD tests.
+- Add frontend component tests.
+- Implement date-format validation on the backend.
+- Prevent duplicate form submissions.
+- Add pagination for large application lists.
+- Improve centralized error handling.
+- Add automated testing to the CI workflow.
+- Test API responses and frontend behavior after every CRUD operation.
+
+## 11. Conclusion
+
+The Internship Tracker project has a functional React frontend, Express backend, and MongoDB database integration. The QA review identified important test scenarios covering CRUD operations, data validation, search, filtering, dashboard statistics, and error handling.
+
+The main improvement area is the absence of automated testing. Implementing the recommended testing framework will improve reliability, maintainability, and confidence in future project changes.
+
+**Report Status:** QA review and test planning completed. Automated test execution is pending.
